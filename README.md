@@ -3,8 +3,10 @@
 MVP de uma plataforma interna para colaboradores registrarem e acompanharem movimentações financeiras (entradas e saídas) por categoria, com dashboard calculado pela API.
 
 - **Repositório:** https://github.com/JooaBaarbosa/fintech-expenses-challenge
-- **Deploy (frontend):** _a preencher após o deploy_
-- **Deploy (API):** _a preencher após o deploy_
+- **Deploy (frontend):** https://fintech-web-xqxj.onrender.com
+- **Deploy (API):** https://fintech-api-945g.onrender.com
+
+> Os serviços estão no plano gratuito do Render: depois de um período sem acesso, a API hiberna e o primeiro acesso pode levar cerca de 1 minuto.
 
 **Usuário de teste (seed):** `demo@fintech.dev` / `Demo@1234`
 
