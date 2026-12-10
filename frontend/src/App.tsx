@@ -2,14 +2,11 @@ import { Navigate, Route, Routes } from 'react-router'
 import { ProtectedRoute } from './auth/ProtectedRoute'
 import { Layout } from './components/Layout'
 import { CategoriesPage } from './pages/CategoriesPage'
+import { DashboardPage } from './pages/DashboardPage'
 import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
 import { TransactionFormPage } from './pages/TransactionFormPage'
 import { TransactionsPage } from './pages/TransactionsPage'
-
-function Placeholder({ title }: { title: string }) {
-  return <h1>{title}</h1>
-}
 
 export default function App() {
   return (
@@ -18,7 +15,7 @@ export default function App() {
       <Route path="/register" element={<RegisterPage />} />
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
-          <Route index element={<Placeholder title="Dashboard" />} />
+          <Route index element={<DashboardPage />} />
           <Route path="transactions" element={<TransactionsPage />} />
           <Route path="transactions/new" element={<TransactionFormPage />} />
           <Route path="transactions/:id/edit" element={<TransactionFormPage />} />
