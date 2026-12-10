@@ -1,0 +1,28 @@
+import { Navigate, Route, Routes } from 'react-router'
+import { ProtectedRoute } from './auth/ProtectedRoute'
+import { Layout } from './components/Layout'
+import { LoginPage } from './pages/LoginPage'
+import { RegisterPage } from './pages/RegisterPage'
+
+function Placeholder({ title }: { title: string }) {
+  return <h1>{title}</h1>
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      <Route element={<ProtectedRoute />}>
+        <Route element={<Layout />}>
+          <Route index element={<Placeholder title="Dashboard" />} />
+          <Route path="transactions" element={<Placeholder title="Transações" />} />
+          <Route path="transactions/new" element={<Placeholder title="Nova transação" />} />
+          <Route path="transactions/:id/edit" element={<Placeholder title="Editar transação" />} />
+          <Route path="categories" element={<Placeholder title="Categorias" />} />
+        </Route>
+      </Route>
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  )
+}
