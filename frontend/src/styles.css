@@ -192,6 +192,21 @@ textarea {
   gap: 0 1rem;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+fieldset.radio-group {
+  border: none;
+  margin: 0 0 0.9rem;
+  flex-direction: row;
+}
+
 .radio-group {
   display: flex;
   gap: 1rem;

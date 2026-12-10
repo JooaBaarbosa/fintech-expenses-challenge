@@ -4,6 +4,7 @@ import { Layout } from './components/Layout'
 import { CategoriesPage } from './pages/CategoriesPage'
 import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
+import { TransactionFormPage } from './pages/TransactionFormPage'
 import { TransactionsPage } from './pages/TransactionsPage'
 
 function Placeholder({ title }: { title: string }) {
@@ -19,8 +20,8 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Placeholder title="Dashboard" />} />
           <Route path="transactions" element={<TransactionsPage />} />
-          <Route path="transactions/new" element={<Placeholder title="Nova transação" />} />
-          <Route path="transactions/:id/edit" element={<Placeholder title="Editar transação" />} />
+          <Route path="transactions/new" element={<TransactionFormPage />} />
+          <Route path="transactions/:id/edit" element={<TransactionFormPage />} />
           <Route path="categories" element={<CategoriesPage />} />
         </Route>
       </Route>
