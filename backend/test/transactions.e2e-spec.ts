@@ -232,6 +232,18 @@ describe('Transactions (e2e)', () => {
       .expect(404);
   });
 
+  it.each(['categoryId', 'type', 'amount', 'description', 'date'])(
+    'rejects PATCH with null %s with 400',
+    async (field) => {
+      const transaction = await createTransaction(userA);
+      await http()
+        .patch(`/transactions/${transaction.id}`)
+        .set('Authorization', auth(userA))
+        .send({ [field]: null })
+        .expect(400);
+    },
+  );
+
   it('updates and deletes own transaction', async () => {
     const transaction = await createTransaction(userA, { amount: 10 });
 

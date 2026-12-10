@@ -93,6 +93,15 @@ describe('Categories (e2e)', () => {
     await createCategory(userB, { name: 'Transporte' });
   });
 
+  it('rejects PATCH with null name with 400', async () => {
+    const category = await createCategory(userA, { name: 'Named' });
+    await http()
+      .patch(`/categories/${category.id}`)
+      .set('Authorization', `Bearer ${userA.token}`)
+      .send({ name: null })
+      .expect(400);
+  });
+
   it('updates name and description with PATCH', async () => {
     const category = await createCategory(userA, { name: 'Old' });
     const res = await http()
