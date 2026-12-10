@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router'
 import { ProtectedRoute } from './auth/ProtectedRoute'
 import { Layout } from './components/Layout'
+import { CategoriesPage } from './pages/CategoriesPage'
 import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
 
@@ -19,7 +20,7 @@ export default function App() {
           <Route path="transactions" element={<Placeholder title="Transações" />} />
           <Route path="transactions/new" element={<Placeholder title="Nova transação" />} />
           <Route path="transactions/:id/edit" element={<Placeholder title="Editar transação" />} />
-          <Route path="categories" element={<Placeholder title="Categorias" />} />
+          <Route path="categories" element={<CategoriesPage />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

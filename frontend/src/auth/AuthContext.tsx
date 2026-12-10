@@ -1,26 +1,9 @@
 import { useQueryClient } from '@tanstack/react-query'
-import {
-  createContext,
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from 'react'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import * as authApi from '../api/auth'
 import { setUnauthorizedHandler, tokenStorage } from '../api/client'
 import type { AuthResponse, LoginInput, RegisterInput, User } from '../types/api'
-
-export interface AuthContextValue {
-  user: User | null
-  isAuthenticated: boolean
-  isLoading: boolean
-  signIn(input: LoginInput): Promise<void>
-  signUp(input: RegisterInput): Promise<void>
-  signOut(): void
-}
-
-export const AuthContext = createContext<AuthContextValue | null>(null)
+import { AuthContext, type AuthContextValue } from './authContextValue'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient()
