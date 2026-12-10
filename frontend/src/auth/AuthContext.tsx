@@ -1,7 +1,12 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import * as authApi from '../api/auth'
-import { setUnauthorizedHandler, tokenStorage } from '../api/client'
+import {
+  type ApiError,
+  setUnauthorizedHandler,
+  toApiError,
+  tokenStorage,
+} from '../api/client'
 import type { AuthResponse, LoginInput, RegisterInput, User } from '../types/api'
 import { AuthContext, type AuthContextValue } from './authContextValue'
 
@@ -9,6 +14,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient()
   const [user, setUser] = useState<User | null>(null)
   const [isLoading, setIsLoading] = useState(() => tokenStorage.get() !== null)
+  const [sessionError, setSessionError] = useState<ApiError | null>(null)
+  const [restoreAttempt, setRestoreAttempt] = useState(0)
 
   const signOut = useCallback(() => {
     tokenStorage.clear()
@@ -29,8 +36,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .then((me) => {
         if (!cancelled) setUser(me)
       })
-      .catch(() => {
-        if (!cancelled) tokenStorage.clear()
+      .catch((error: unknown) => {
+        if (cancelled) return
+        const apiError = toApiError(error)
+        // Only a rejected token ends the session; network errors or a cold-starting API keep it.
+        if (apiError.status === 401) tokenStorage.clear()
+        else setSessionError(apiError)
       })
       .finally(() => {
         if (!cancelled) setIsLoading(false)
@@ -38,6 +49,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true
     }
+  }, [restoreAttempt])
+
+  const retrySession = useCallback(() => {
+    setSessionError(null)
+    setIsLoading(true)
+    setRestoreAttempt((attempt) => attempt + 1)
   }, [])
 
   const startSession = useCallback((response: AuthResponse) => {
@@ -60,11 +77,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       user,
       isAuthenticated: user !== null,
       isLoading,
+      sessionError,
+      retrySession,
       signIn,
       signUp,
       signOut,
     }),
-    [user, isLoading, signIn, signUp, signOut],
+    [user, isLoading, sessionError, retrySession, signIn, signUp, signOut],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
