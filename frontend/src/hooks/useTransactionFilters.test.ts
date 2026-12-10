@@ -1,4 +1,4 @@
-import { parseFilters, toSearchParams } from './useTransactionFilters'
+import { pageOutOfRange, parseFilters, toSearchParams } from './useTransactionFilters'
 
 describe('parseFilters', () => {
   it('reads valid params and applies defaults', () => {
@@ -28,5 +28,16 @@ describe('toSearchParams', () => {
   it('omits defaults and empty values', () => {
     const params = toSearchParams({ page: 1, limit: 10, type: 'EXPENSE', categoryId: '' })
     expect(params.toString()).toBe('type=EXPENSE')
+  })
+})
+
+describe('pageOutOfRange', () => {
+  it('returns the last page when the current page is past the end', () => {
+    expect(pageOutOfRange(2, 1)).toBe(1)
+  })
+
+  it('returns null when the page is within range or there are no results', () => {
+    expect(pageOutOfRange(1, 1)).toBeNull()
+    expect(pageOutOfRange(1, 0)).toBeNull()
   })
 })

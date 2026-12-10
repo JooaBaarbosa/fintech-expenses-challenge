@@ -40,6 +40,11 @@ export function toSearchParams(filters: TransactionFilters): URLSearchParams {
   return params
 }
 
+/** Last valid page when `page` is past the end (e.g. after deleting the last row), else null. */
+export function pageOutOfRange(page: number, totalPages: number): number | null {
+  return totalPages >= 1 && page > totalPages ? totalPages : null
+}
+
 /** Transaction filters backed by the URL, so they survive reloads and are shareable. */
 export function useTransactionFilters() {
   const [searchParams, setSearchParams] = useSearchParams()
