@@ -20,7 +20,9 @@ type JwtExpiresIn = NonNullable<
         secret: config.getOrThrow<string>('JWT_SECRET'),
         signOptions: {
           // jsonwebtoken types expiresIn as a template literal ("1d", "12h"); the env value is free text.
-          expiresIn: config.getOrThrow<string>('JWT_EXPIRES_IN') as JwtExpiresIn,
+          expiresIn: config.getOrThrow<string>(
+            'JWT_EXPIRES_IN',
+          ) as JwtExpiresIn,
         },
       }),
     }),

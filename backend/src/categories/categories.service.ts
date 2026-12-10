@@ -18,7 +18,9 @@ export class CategoriesService {
       where: { userId },
       orderBy: { name: 'asc' },
     });
-    return categories.map((category) => CategoryResponseDto.fromEntity(category));
+    return categories.map((category) =>
+      CategoryResponseDto.fromEntity(category),
+    );
   }
 
   async findOne(userId: string, id: string): Promise<CategoryResponseDto> {

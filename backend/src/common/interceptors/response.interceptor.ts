@@ -5,15 +5,10 @@ import {
   NestInterceptor,
 } from '@nestjs/common';
 import { Observable, map } from 'rxjs';
-import {
-  PaginationMeta,
-  isPaginated,
-} from '../interfaces/paginated.interface';
+import { PaginationMeta, isPaginated } from '../interfaces/paginated.interface';
 
 export type ApiResponse<T> =
-  | { data: T }
-  | { data: T[]; meta: PaginationMeta }
-  | undefined;
+  { data: T } | { data: T[]; meta: PaginationMeta } | undefined;
 
 @Injectable()
 export class ResponseInterceptor<T> implements NestInterceptor<

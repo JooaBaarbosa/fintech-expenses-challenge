@@ -61,15 +61,23 @@ describe('Categories (e2e)', () => {
     const category = await createCategory(userA, { name: 'Fornecedor' });
     const auth = `Bearer ${userB.token}`;
 
-    await http().get(`/categories/${category.id}`).set('Authorization', auth).expect(404);
+    await http()
+      .get(`/categories/${category.id}`)
+      .set('Authorization', auth)
+      .expect(404);
     await http()
       .patch(`/categories/${category.id}`)
       .set('Authorization', auth)
       .send({ name: 'Hacked' })
       .expect(404);
-    await http().delete(`/categories/${category.id}`).set('Authorization', auth).expect(404);
+    await http()
+      .delete(`/categories/${category.id}`)
+      .set('Authorization', auth)
+      .expect(404);
 
-    const stored = await prisma.category.findUnique({ where: { id: category.id } });
+    const stored = await prisma.category.findUnique({
+      where: { id: category.id },
+    });
     expect(stored?.name).toBe('Fornecedor');
   });
 
@@ -92,7 +100,10 @@ describe('Categories (e2e)', () => {
       .set('Authorization', `Bearer ${userA.token}`)
       .send({ name: 'New', description: 'Updated' })
       .expect(200);
-    expect(res.body.data).toMatchObject({ name: 'New', description: 'Updated' });
+    expect(res.body.data).toMatchObject({
+      name: 'New',
+      description: 'Updated',
+    });
   });
 
   it('deletes an unused category with 204 and empty body', async () => {

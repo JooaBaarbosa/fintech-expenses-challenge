@@ -22,7 +22,9 @@ export class CategoriesController {
   constructor(private readonly categoriesService: CategoriesService) {}
 
   @Get()
-  findAll(@CurrentUser() user: AuthenticatedUser): Promise<CategoryResponseDto[]> {
+  findAll(
+    @CurrentUser() user: AuthenticatedUser,
+  ): Promise<CategoryResponseDto[]> {
     return this.categoriesService.findAll(user.id);
   }
 

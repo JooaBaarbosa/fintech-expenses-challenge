@@ -5,9 +5,7 @@ import { ResponseInterceptor } from './response.interceptor';
 function run(value: unknown): Promise<unknown> {
   const interceptor = new ResponseInterceptor();
   const handler: CallHandler = { handle: () => of(value) };
-  return lastValueFrom(
-    interceptor.intercept({} as ExecutionContext, handler),
-  );
+  return lastValueFrom(interceptor.intercept({} as ExecutionContext, handler));
 }
 
 describe('ResponseInterceptor', () => {

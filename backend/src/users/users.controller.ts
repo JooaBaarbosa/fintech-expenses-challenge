@@ -10,6 +10,8 @@ export class UsersController {
 
   @Get('me')
   async me(@CurrentUser() user: AuthenticatedUser): Promise<UserResponseDto> {
-    return UserResponseDto.fromEntity(await this.usersService.findById(user.id));
+    return UserResponseDto.fromEntity(
+      await this.usersService.findById(user.id),
+    );
   }
 }

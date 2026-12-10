@@ -17,11 +17,13 @@ export interface ErrorResponseBody {
   timestamp: string;
 }
 
-const PRISMA_ERROR_MAP: Record<string, { status: HttpStatus; message: string }> =
-  {
-    P2002: { status: HttpStatus.CONFLICT, message: 'Resource already exists' },
-    P2025: { status: HttpStatus.NOT_FOUND, message: 'Resource not found' },
-  };
+const PRISMA_ERROR_MAP: Record<
+  string,
+  { status: HttpStatus; message: string }
+> = {
+  P2002: { status: HttpStatus.CONFLICT, message: 'Resource already exists' },
+  P2025: { status: HttpStatus.NOT_FOUND, message: 'Resource not found' },
+};
 
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {

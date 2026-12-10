@@ -1,7 +1,11 @@
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { PrismaService } from '../src/prisma/prisma.service';
-import { createTestApp, registerAndLogin, resetDatabase } from './utils/test-app';
+import {
+  createTestApp,
+  registerAndLogin,
+  resetDatabase,
+} from './utils/test-app';
 
 describe('Auth (e2e)', () => {
   let app: INestApplication;

@@ -16,7 +16,9 @@ export function buildDateFilter(
 ): Prisma.DateTimeFilter | undefined {
   const { startDate, endDate } = range;
   if (startDate && endDate && startDate > endDate) {
-    throw new BadRequestException('startDate must be before or equal to endDate');
+    throw new BadRequestException(
+      'startDate must be before or equal to endDate',
+    );
   }
   if (!startDate && !endDate) return undefined;
   return {
