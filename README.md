@@ -2,7 +2,7 @@
 
 MVP de uma plataforma interna para colaboradores registrarem e acompanharem movimentações financeiras (entradas e saídas) por categoria, com dashboard calculado pela API.
 
-- **Repositório:** _a preencher após publicação_
+- **Repositório:** https://github.com/JooaBaarbosa/fintech-expenses-challenge
 - **Deploy (frontend):** _a preencher após o deploy_
 - **Deploy (API):** _a preencher após o deploy_
 
