@@ -15,7 +15,7 @@ MVP de uma plataforma interna para colaboradores registrarem e acompanharem movi
 | Camada | Tecnologias |
 | --- | --- |
 | Backend | NestJS 11, TypeScript (strict), Prisma 6, PostgreSQL 16, `@nestjs/jwt`, class-validator / class-transformer, bcryptjs |
-| Frontend | React 19, TypeScript (strict), Vite, React Router 7, TanStack Query 5, Axios, react-hook-form, sonner |
+| Frontend | React 19, TypeScript (strict), Vite 8, React Router 8, TanStack Query 5, Axios, react-hook-form, sonner |
 | Testes | Jest + supertest (e2e contra Postgres real), Vitest + Testing Library |
 | Infra | Docker Compose (Postgres local), Render (API + Postgres + site estático) |
 
