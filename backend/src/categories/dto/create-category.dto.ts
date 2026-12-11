@@ -1,6 +1,6 @@
 import { Transform } from 'class-transformer';
 import { IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
-import { trim } from '../../common/transforms';
+import { trim, trimToNull } from '../../common/transforms';
 
 export class CreateCategoryDto {
   @Transform(trim)
@@ -9,9 +9,10 @@ export class CreateCategoryDto {
   @MaxLength(60)
   name!: string;
 
-  @Transform(trim)
+  /** Optional; a blank value is stored as null. */
+  @Transform(trimToNull)
   @IsOptional()
   @IsString()
   @MaxLength(255)
-  description?: string;
+  description?: string | null;
 }

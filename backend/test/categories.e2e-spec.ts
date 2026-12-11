@@ -93,6 +93,49 @@ describe('Categories (e2e)', () => {
     await createCategory(userB, { name: 'Transporte' });
   });
 
+  it('treats category names as case-insensitive duplicates', async () => {
+    await createCategory(userA, { name: 'Alimentação' });
+    const other = await createCategory(userA, { name: 'Transporte' });
+
+    await http()
+      .post('/categories')
+      .set('Authorization', `Bearer ${userA.token}`)
+      .send({ name: 'ALIMENTAÇÃO' })
+      .expect(409);
+    await http()
+      .patch(`/categories/${other.id}`)
+      .set('Authorization', `Bearer ${userA.token}`)
+      .send({ name: 'alimentação' })
+      .expect(409);
+
+    // Renaming a category to a different casing of its own name is allowed.
+    await http()
+      .patch(`/categories/${other.id}`)
+      .set('Authorization', `Bearer ${userA.token}`)
+      .send({ name: 'TRANSPORTE' })
+      .expect(200);
+  });
+
+  it('stores an empty description as null', async () => {
+    const created = await http()
+      .post('/categories')
+      .set('Authorization', `Bearer ${userA.token}`)
+      .send({ name: 'Blank', description: '   ' })
+      .expect(201);
+    expect(created.body.data.description).toBeNull();
+
+    const withDescription = await createCategory(userA, {
+      name: 'Described',
+      description: 'Something',
+    });
+    const cleared = await http()
+      .patch(`/categories/${withDescription.id}`)
+      .set('Authorization', `Bearer ${userA.token}`)
+      .send({ description: '' })
+      .expect(200);
+    expect(cleared.body.data.description).toBeNull();
+  });
+
   it('rejects PATCH with null name with 400', async () => {
     const category = await createCategory(userA, { name: 'Named' });
     await http()

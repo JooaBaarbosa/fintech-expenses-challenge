@@ -31,6 +31,7 @@ export class CategoriesService {
     userId: string,
     dto: CreateCategoryDto,
   ): Promise<CategoryResponseDto> {
+    await this.assertNameAvailable(userId, dto.name);
     const category = await this.withUniqueName(() =>
       this.prisma.category.create({ data: { ...dto, userId } }),
     );
@@ -43,6 +44,7 @@ export class CategoriesService {
     dto: UpdateCategoryDto,
   ): Promise<CategoryResponseDto> {
     await this.findOwned(userId, id);
+    if (dto.name) await this.assertNameAvailable(userId, dto.name, id);
     const category = await this.withUniqueName(() =>
       this.prisma.category.update({ where: { id }, data: dto }),
     );
@@ -72,6 +74,22 @@ export class CategoriesService {
     });
     if (!category) throw new NotFoundException('Category not found');
     return category;
+  }
+
+  /** Names are unique per user regardless of casing ("Alimentação" vs "alimentação"). */
+  private async assertNameAvailable(
+    userId: string,
+    name: string,
+    excludeId?: string,
+  ): Promise<void> {
+    const existing = await this.prisma.category.findFirst({
+      where: {
+        userId,
+        name: { equals: name, mode: 'insensitive' },
+        ...(excludeId && { id: { not: excludeId } }),
+      },
+    });
+    if (existing) throw new ConflictException('Category name already exists');
   }
 
   private async withUniqueName(
