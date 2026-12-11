@@ -162,6 +162,10 @@ describe('Transactions (e2e)', () => {
     await list(userA, '?limit=101').expect(400);
   });
 
+  it('rejects absurdly large page numbers with 400 instead of 500', async () => {
+    await list(userA, '?page=1e300').expect(400);
+  });
+
   it('filters by type and category', async () => {
     const other = await createCategory(userA, 'Receita de Cliente');
     await createTransaction(userA, { type: 'EXPENSE' });
