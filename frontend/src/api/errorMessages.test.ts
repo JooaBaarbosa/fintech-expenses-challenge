@@ -9,6 +9,12 @@ describe('userMessages', () => {
     ])
   })
 
+  it('translates the foreign key conflict message', () => {
+    expect(userMessages(new ApiError(409, ['Resource is in use']))).toEqual([
+      'Este registro está em uso e não pode ser alterado',
+    ])
+  })
+
   it('translates network failures', () => {
     expect(userMessages(new ApiError(0, ['Could not reach the server']))).toEqual([
       'Não foi possível conectar ao servidor',

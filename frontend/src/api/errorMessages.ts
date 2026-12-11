@@ -18,6 +18,7 @@ const TRANSLATIONS: Record<string, string> = {
     'A data inicial deve ser anterior ou igual à data final',
   'Resource already exists': 'Este registro já existe',
   'Resource not found': 'Registro não encontrado',
+  'Resource is in use': 'Este registro está em uso e não pode ser alterado',
   'Internal server error': 'Erro interno do servidor. Tente novamente.',
   'Could not reach the server': 'Não foi possível conectar ao servidor',
 }

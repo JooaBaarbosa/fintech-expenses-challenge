@@ -27,11 +27,15 @@ export function CategoryForm({
   } = useForm<CategoryInput>({ defaultValues })
 
   const submit = async (values: CategoryInput) => {
-    await onSubmit({
-      name: values.name.trim(),
-      description: values.description?.trim() || undefined,
-    })
-    if (!defaultValues) reset()
+    try {
+      await onSubmit({
+        name: values.name.trim(),
+        description: values.description?.trim() || undefined,
+      })
+      if (!defaultValues) reset()
+    } catch {
+      // The mutation's onError already shows the toast; keep the typed values for a retry.
+    }
   }
 
   return (
