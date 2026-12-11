@@ -14,6 +14,9 @@ import { RegisterDto } from './dto/register.dto';
 import type { JwtPayload } from './interfaces/jwt-payload.interface';
 
 const BCRYPT_COST = 10;
+/** Compared against when the e-mail is unknown, so both paths cost one bcrypt check. */
+const DUMMY_PASSWORD_HASH =
+  '$2b$10$02fVtWeryAvIeGl5Ckxy6echNih8rLaqBLKy2RFg.ZIoAPN1JQGH.';
 
 @Injectable()
 export class AuthService {
@@ -36,8 +39,10 @@ export class AuthService {
 
   async login(dto: LoginDto): Promise<AuthResponseDto> {
     const user = await this.usersService.findByEmail(dto.email);
-    const valid =
-      user !== null && (await bcrypt.compare(dto.password, user.passwordHash));
+    const valid = await bcrypt.compare(
+      dto.password,
+      user?.passwordHash ?? DUMMY_PASSWORD_HASH,
+    );
     if (!user || !valid) throw new UnauthorizedException('Invalid credentials');
     return this.buildResponse(user);
   }
