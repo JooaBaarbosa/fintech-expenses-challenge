@@ -64,7 +64,8 @@ export class DashboardService {
       by: ['categoryId'],
       where: { ...where, type: TransactionType.EXPENSE },
       _sum: { amount: true },
-      orderBy: { _sum: { amount: 'desc' } },
+      // categoryId breaks ties so equal totals always come back in the same order.
+      orderBy: [{ _sum: { amount: 'desc' } }, { categoryId: 'asc' }],
       take: TOP_CATEGORIES_LIMIT,
     });
     const categories = await this.prisma.category.findMany({

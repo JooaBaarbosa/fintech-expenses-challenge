@@ -101,6 +101,21 @@ describe('Dashboard (e2e)', () => {
     ]);
   });
 
+  it('breaks ties between expense categories by category id', async () => {
+    const ids = await Promise.all(
+      ['X', 'Y', 'Z', 'W'].map((name) => createCategory(user, name)),
+    );
+    for (const id of ids) {
+      await addTransaction(user, id, 'EXPENSE', '100', '2026-02-10');
+    }
+
+    const res = await summary(user, FEBRUARY).expect(200);
+    const returned = (
+      res.body.data.topExpenseCategories as { categoryId: string }[]
+    ).map((category) => category.categoryId);
+    expect(returned).toEqual([...ids].sort().slice(0, 3));
+  });
+
   it('keeps decimal precision', async () => {
     const category = await createCategory(user, 'Cents');
     await addTransaction(user, category, 'EXPENSE', '0.10', '2026-02-01');
