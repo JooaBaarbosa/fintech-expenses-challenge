@@ -47,6 +47,19 @@ describe('AllExceptionsFilter', () => {
     );
   });
 
+  it('maps Prisma P2003 (foreign key in use) to 409 Conflict', () => {
+    const { host, status, json } = createHost();
+    const error = new Prisma.PrismaClientKnownRequestError('FK', {
+      code: 'P2003',
+      clientVersion: 'test',
+    });
+    filter.catch(error, host);
+    expect(status).toHaveBeenCalledWith(409);
+    expect(json).toHaveBeenCalledWith(
+      expect.objectContaining({ message: 'Resource is in use' }),
+    );
+  });
+
   it('maps Prisma P2025 to 404 Not Found', () => {
     const { host, status } = createHost();
     const error = new Prisma.PrismaClientKnownRequestError('Missing', {

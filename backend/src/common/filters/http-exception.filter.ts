@@ -22,6 +22,7 @@ const PRISMA_ERROR_MAP: Record<
   { status: HttpStatus; message: string }
 > = {
   P2002: { status: HttpStatus.CONFLICT, message: 'Resource already exists' },
+  P2003: { status: HttpStatus.CONFLICT, message: 'Resource is in use' },
   P2025: { status: HttpStatus.NOT_FOUND, message: 'Resource not found' },
 };
 
