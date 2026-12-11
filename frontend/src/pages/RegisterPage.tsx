@@ -1,7 +1,7 @@
 import { useForm } from 'react-hook-form'
 import { Link, Navigate, useNavigate } from 'react-router'
 import { toast } from 'sonner'
-import { toApiError } from '../api/client'
+import { errorMessage } from '../api/errorMessages'
 import { useAuth } from '../auth/useAuth'
 import { FormField } from '../components/FormField'
 import type { RegisterInput } from '../types/api'
@@ -23,7 +23,7 @@ export function RegisterPage() {
       toast.success('Conta criada com sucesso')
       navigate('/', { replace: true })
     } catch (error) {
-      toast.error(toApiError(error).messages.join('\n'))
+      toast.error(errorMessage(error))
     }
   }
 

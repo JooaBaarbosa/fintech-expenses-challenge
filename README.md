@@ -115,7 +115,7 @@ npm test           # 7 testes unitários: filtro de exceções e interceptor
 
 # Frontend
 cd frontend
-npm test           # 17 testes: formatação, erros da API, sessão, filtros e formulário
+npm test           # 22 testes: formatação, erros da API e tradução, sessão, filtros e formulário
 ```
 
 Os testes e2e cobrem as regras de negócio mais sensíveis: isolamento entre usuários, categoria de outro usuário em uma transação, exclusão de categoria em uso, limites de período inclusivos, validação de valores e precisão decimal no dashboard.

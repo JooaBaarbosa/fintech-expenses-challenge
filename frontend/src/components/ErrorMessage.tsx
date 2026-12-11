@@ -1,4 +1,5 @@
 import { toApiError } from '../api/client'
+import { userMessages } from '../api/errorMessages'
 
 interface ErrorMessageProps {
   error: unknown
@@ -6,7 +7,7 @@ interface ErrorMessageProps {
 }
 
 export function ErrorMessage({ error, title = 'Algo deu errado' }: ErrorMessageProps) {
-  const { messages } = toApiError(error)
+  const messages = userMessages(toApiError(error))
   return (
     <div className="error-box" role="alert">
       <strong>{title}</strong>

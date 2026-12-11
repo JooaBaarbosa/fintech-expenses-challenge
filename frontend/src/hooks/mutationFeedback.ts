@@ -1,5 +1,5 @@
 import { toast } from 'sonner'
-import { toApiError } from '../api/client'
+import { errorMessage } from '../api/errorMessages'
 
 /** Shared onSuccess/onError handlers that give the user visual feedback. */
 export function mutationFeedback(successMessage: string) {
@@ -8,7 +8,7 @@ export function mutationFeedback(successMessage: string) {
       toast.success(successMessage)
     },
     onError: (error: unknown) => {
-      toast.error(toApiError(error).messages.join('\n'))
+      toast.error(errorMessage(error))
     },
   }
 }
