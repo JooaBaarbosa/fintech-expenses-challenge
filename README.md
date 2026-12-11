@@ -6,7 +6,7 @@ MVP de uma plataforma interna para colaboradores registrarem e acompanharem movi
 - **Deploy (frontend):** https://fintech-web-xqxj.onrender.com
 - **Deploy (API):** https://fintech-api-945g.onrender.com
 
-> Os serviços estão no plano gratuito do Render: depois de um período sem acesso, a API hiberna e o primeiro acesso pode levar cerca de 1 minuto.
+> Os serviços estão no plano gratuito do Render: depois de um período sem acesso, a API hiberna e o primeiro acesso pode levar cerca de 1 minuto. O PostgreSQL gratuito do Render também expira após um período limitado; se o deploy parar de responder, basta recriar o banco pelo Blueprint (as migrations e o seed rodam automaticamente na inicialização da API).
 
 **Usuário de teste (seed):** `demo@fintech.dev` / `Demo@1234`
 
@@ -110,12 +110,12 @@ npx prisma migrate dev --name <nome> # cria uma nova migration (desenvolvimento)
 ```bash
 # Backend — e2e contra o Postgres de teste (porta 5433, via docker compose)
 cd backend
-npm run test:e2e   # 38 testes: auth, categorias, transações, dashboard
-npm test           # 7 testes unitários: filtro de exceções e interceptor
+npm run test:e2e   # 42 testes: auth, categorias, transações, dashboard
+npm test           # 9 testes unitários: filtro de exceções, interceptor e login
 
 # Frontend
 cd frontend
-npm test           # 22 testes: formatação, erros da API e tradução, sessão, filtros e formulário
+npm test           # 25 testes: formatação, erros da API e tradução, sessão, filtros e formulários
 ```
 
 Os testes e2e cobrem as regras de negócio mais sensíveis: isolamento entre usuários, categoria de outro usuário em uma transação, exclusão de categoria em uso, limites de período inclusivos, validação de valores e precisão decimal no dashboard.
